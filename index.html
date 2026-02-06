@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Pages Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌳 GitHub Pages & Deployments Dashboard</h1>
+            <p class="subtitle">View all your GitHub Pages, deployed sites, and their domains</p>
+        </header>
+
+        <section class="token-section">
+            <div class="token-input-group">
+                <label for="github-token">GitHub Personal Access Token:</label>
+                <div class="input-wrapper">
+                    <input 
+                        type="password" 
+                        id="github-token" 
+                        placeholder="Enter your GitHub token (ghp_...)"
+                        autocomplete="off"
+                    >
+                    <button id="toggle-token" class="btn-icon" title="Show/Hide token">👁️</button>
+                </div>
+                <small class="help-text">
+                    Token needs 'repo' and 'read:org' scopes. 
+                    <a href="https://github.com/settings/tokens/new?scopes=repo,read:org&description=GitHub%20Pages%20Dashboard" target="_blank">Create token</a>
+                </small>
+            </div>
+            <div class="token-actions">
+                <button id="load-data" class="btn btn-primary">Load Repositories</button>
+                <button id="clear-token" class="btn btn-secondary">Clear Token</button>
+            </div>
+            <div id="status-message" class="status-message"></div>
+        </section>
+
+        <section class="filter-section">
+            <label for="filter-input">Filter repositories:</label>
+            <input 
+                type="text" 
+                id="filter-input" 
+                placeholder="Type to filter..."
+                autocomplete="off"
+            >
+        </section>
+
+        <section class="tree-section">
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading your repositories...</p>
+            </div>
+            <div id="tree-container" class="tree-container"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
