@@ -174,7 +174,7 @@ async function loadRepositories() {
 async function fetchGitHubAPI(endpoint, token) {
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         headers: {
-            'Authorization': `token ${token}`,
+            'Authorization': `Bearer ${token}`,
             'Accept': 'application/vnd.github.v3+json'
         }
     });
@@ -436,7 +436,7 @@ function createDeploymentsNode(deployments) {
         
         const depLabel = document.createElement('span');
         const createdAt = new Date(deployment.created_at);
-        depLabel.textContent = `📍 ${deployment.environment || 'deployment'} - ${createdAt.toLocaleDateString()}`;
+        depLabel.textContent = `📍 ${deployment.environment || 'deployment'} - ${createdAt.toLocaleString()}`;
         
         const stateBadge = document.createElement('span');
         stateBadge.className = `badge ${deployment.state === 'active' ? 'active' : 'inactive'}`;
